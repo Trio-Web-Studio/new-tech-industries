@@ -1,233 +1,184 @@
-import React, { useEffect, useRef } from 'react';
-import { animate, createScope, onScroll, stagger } from 'animejs';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import React from 'react';
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { NTI_COMPANY, NTI_FACILITIES, NTI_PARTNERS } from '../data/ntiData';
 
 export const FacilitiesLocations: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const root = sectionRef.current;
-    if (!root) return;
-
-    const scope = createScope({
-      root,
-      mediaQueries: { reduced: '(prefers-reduced-motion: reduce)' },
-    }).add((self) => {
-      if (self?.matches?.reduced) return;
-
-      animate('.facility-card-reveal', {
-        opacity: [0, 1],
-        y: [22, 0],
-        duration: 650,
-        delay: stagger(90),
-        ease: 'out(4)',
-        autoplay: onScroll({
-          target: '#facilities-grid',
-          enter: 'bottom 88%',
-          sync: 'play',
-        }),
-      });
-    });
-
-    return () => scope.revert();
-  }, []);
-
   return (
     <section
-      id="facilities"
-      ref={sectionRef}
-      aria-labelledby="facilities-heading"
-      className="border-t border-white/[0.08] bg-[#080A0E] py-20 lg:py-28"
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="bg-white py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-10 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <span className="inline-block rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-[var(--font-mono)] text-[10px] font-medium uppercase tracking-[0.2em] text-[#9CA3AF]">
-              15,000 Sq. Ft. Footprint • Partner Contacts
-            </span>
+        <div className="flex flex-col justify-between gap-4 border-b border-[#C9CFD4] pb-6 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#E14822]">
+              Request a Quote &amp; Plant Locations
+            </p>
             <h2
-              id="facilities-heading"
-              className="mt-4 font-[var(--font-display)] text-4xl font-semibold tracking-[-0.025em] leading-[1.02] text-white sm:text-5xl"
+              id="contact-heading"
+              className="mt-1 font-display font-bold uppercase text-[#1C2329]"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.05 }}
             >
-              Facilities &amp; Leadership Contact
+              Contact Partners &amp; Manufacturing Units
             </h2>
           </div>
 
-          <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-[var(--font-mono)] text-xs text-[#D1D5DB]">
-            GSTIN: <span className="text-white">{NTI_COMPANY.gstin}</span>
+          <div className="border border-[#C9CFD4] bg-[#EEF0F2] px-4 py-2 text-sm font-semibold text-[#1C2329]">
+            GSTIN: {NTI_COMPANY.gstin}
           </div>
         </div>
 
-        {/* Managing Partners Direct Contact Strip */}
-        <div
-          id="company-contact"
-          className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3"
-        >
+        {/* Managing Partners & Direct RFQ Email (Working tel: and mailto: CTA block) */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {NTI_PARTNERS.map((partner) => (
             <div
               key={partner.name}
-              className="rounded-[1.75rem] border border-white/[0.08] bg-white/[0.02] p-1.5"
+              className="flex flex-col justify-between rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2] p-6"
             >
-              <div className="flex h-full flex-col justify-between rounded-[calc(1.75rem-0.375rem)] bg-[#0C0F14] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <div>
-                  <span className="font-[var(--font-mono)] text-[10px] tracking-[0.18em] text-[#E14822]">
-                    {partner.role.toUpperCase()}
-                  </span>
-                  <h3 className="mt-1.5 font-[var(--font-display)] text-xl font-semibold text-white">
-                    {partner.name}
-                  </h3>
-                </div>
+              <div>
+                <p className="text-sm font-semibold uppercase text-[#E14822]">{partner.role}</p>
+                <h3 className="mt-1 font-display text-2xl font-bold uppercase text-[#1C2329]">
+                  {partner.name}
+                </h3>
+              </div>
 
-                <div className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
-                  <a
-                    href={partner.phoneHref}
-                    className="flex items-center gap-2.5 text-sm font-medium text-[#D1D5DB] transition-colors hover:text-white"
-                  >
-                    <Phone className="h-4 w-4 text-[#E14822]" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="tabular-nums">{partner.phone}</span>
-                  </a>
-                  <a
-                    href={`mailto:${partner.email}`}
-                    className="flex items-center gap-2.5 text-xs text-[#9CA3AF] transition-colors hover:text-white"
-                  >
-                    <Mail className="h-4 w-4 text-[#9CA3AF]" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{partner.email}</span>
-                  </a>
-                </div>
+              <div className="mt-5 space-y-2.5 border-t border-[#C9CFD4] pt-4">
+                <a
+                  href={partner.phoneHref}
+                  className="flex min-h-[44px] items-center gap-2.5 rounded-[2px] border border-[#C9CFD4] bg-white px-3.5 py-2 text-base font-semibold text-[#1C2329] tabular-nums transition-colors duration-150 hover:border-[#E14822] hover:text-[#E14822]"
+                >
+                  <Phone className="h-4 w-4 text-[#E14822]" strokeWidth={2} aria-hidden="true" />
+                  <span>{partner.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${partner.email}?subject=Machining%20Enquiry%20-%20New%20Tech%20Industries`}
+                  className="flex min-h-[44px] items-center gap-2.5 rounded-[2px] border border-[#C9CFD4] bg-white px-3.5 py-2 text-sm font-medium text-[#1C2329] break-all transition-colors duration-150 hover:border-[#E14822] hover:text-[#E14822]"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#46515C]" strokeWidth={2} aria-hidden="true" />
+                  <span>{partner.email}</span>
+                </a>
               </div>
             </div>
           ))}
 
-          <div className="rounded-[1.75rem] border border-white/[0.08] bg-white/[0.02] p-1.5">
-            <div className="flex h-full flex-col justify-between rounded-[calc(1.75rem-0.375rem)] bg-[#0C0F14] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <div>
-                <span className="font-[var(--font-mono)] text-[10px] tracking-[0.18em] text-[#9CA3AF]">
-                  CORPORATE DESK
-                </span>
-                <h3 className="mt-1.5 font-[var(--font-display)] text-xl font-semibold text-white">
-                  General Inquiries
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
-                  Maraimalai Nagar Units I &amp; II and Thirumullaivoyal Fabrication Division.
-                </p>
-              </div>
-              <div className="mt-4 border-t border-white/[0.06] pt-4">
-                <a
-                  href={`mailto:${NTI_COMPANY.generalEmail}`}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#E14822]"
-                >
-                  <Mail className="h-4 w-4 text-[#E14822]" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{NTI_COMPANY.generalEmail}</span>
-                </a>
-              </div>
+          <div className="flex flex-col justify-between rounded-[2px] border border-[#16202A] bg-[#16202A] p-6 text-white">
+            <div>
+              <p className="text-sm font-semibold uppercase text-[#E14822]">Direct Quote Desk</p>
+              <h3 className="mt-1 font-display text-2xl font-bold uppercase text-white">
+                Send Component Drawings
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#D6DCE2]">
+                Email your CAD files or technical drawings directly with metal grade and batch
+                volume for quotation.
+              </p>
+            </div>
+
+            <div className="mt-5 space-y-2.5 border-t border-[#2B3744] pt-4">
+              <a
+                href={`mailto:${NTI_COMPANY.generalEmail}?subject=RFQ%20Enquiry%20-%20New%20Tech%20Industries`}
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#E14822] px-4 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-[#C83A17]"
+              >
+                <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                <span>Email {NTI_COMPANY.generalEmail}</span>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* 3 Unit Address Cards */}
-        <div id="facilities-grid" className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* 3 Facilities Cards */}
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {NTI_FACILITIES.map((unit, idx) => (
             <article
               key={unit.id}
-              className="facility-card-reveal rounded-[2rem] border border-white/[0.08] bg-white/[0.02] p-1.5"
+              className="flex flex-col justify-between rounded-[2px] border border-[#C9CFD4] bg-white p-6"
             >
-              <div className="flex h-full flex-col justify-between rounded-[calc(2rem-0.375rem)] bg-[#0C0F14] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-[var(--font-mono)] text-[11px] font-medium text-[#E14822]">
-                      UNIT 0{idx + 1}
-                    </span>
-                    <span className="font-[var(--font-mono)] text-[11px] text-[#9CA3AF]">
-                      {unit.surveyOrPlot}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-[var(--font-display)] text-xl font-semibold text-white">
-                    {unit.unitName}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">{unit.role}</p>
-
-                  <address className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-5 not-italic text-sm leading-relaxed text-[#D1D5DB]">
-                    <MapPin
-                      className="mt-1 h-4 w-4 shrink-0 text-[#E14822]"
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {unit.addressLines.map((line, lineIdx) => (
-                        <React.Fragment key={lineIdx}>
-                          {line}
-                          {lineIdx < unit.addressLines.length - 1 && <br />}
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  </address>
+              <div>
+                <div className="flex items-center justify-between border-b border-[#C9CFD4] pb-3">
+                  <span className="text-sm font-bold uppercase text-[#E14822]">
+                    Unit 0{idx + 1}
+                  </span>
+                  <span className="text-sm font-semibold text-[#46515C]">{unit.surveyOrPlot}</span>
                 </div>
 
-                <div className="mt-6 pt-2">
-                  <a
-                    href={unit.mapsQuery}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-4 pr-2 text-xs font-medium text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-white/25"
-                  >
-                    <span>Open in Google Maps</span>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                  </a>
-                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold uppercase text-[#1C2329]">
+                  {unit.unitName}
+                </h3>
+                <p className="mt-1 text-sm text-[#46515C]">{unit.role}</p>
+
+                <address className="mt-4 flex items-start gap-2.5 border-t border-[#C9CFD4] pt-4 not-italic text-base leading-relaxed text-[#1C2329]">
+                  <MapPin
+                    className="mt-1 h-4 w-4 shrink-0 text-[#E14822]"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {unit.addressLines.map((line, lineIdx) => (
+                      <React.Fragment key={lineIdx}>
+                        {line}
+                        {lineIdx < unit.addressLines.length - 1 && <br />}
+                      </React.Fragment>
+                    ))}
+                  </span>
+                </address>
+              </div>
+
+              <div className="mt-5 pt-2">
+                <a
+                  href={unit.mapsQuery}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#1C2329] bg-white px-4 py-2 text-sm font-semibold uppercase text-[#1C2329] transition-colors duration-150 hover:bg-[#16202A] hover:text-white"
+                >
+                  <span>Open in Google Maps</span>
+                  <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                </a>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Complete Uncropped Company Headquarters Image at Bottom */}
-        <div className="mt-12 rounded-[2rem] border border-white/[0.08] bg-white/[0.02] p-1.5">
-          <div className="grid grid-cols-1 overflow-hidden rounded-[calc(2rem-0.375rem)] bg-[#0C0F14] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] lg:grid-cols-12 lg:items-center">
+        {/* Complete Facility Overview Card */}
+        <figure className="mt-8 overflow-hidden rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2]">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             <div className="lg:col-span-8">
               <img
-                src="/facility-unit1.jpg"
-                alt="Complete view of New Tech Industries Unit-I manufacturing facility in Maraimalai Nagar, Chennai"
+                src="/media/facility-unit1-1280w.webp"
+                srcSet="/media/facility-unit1-640w.webp 640w, /media/facility-unit1-1280w.webp 1280w"
+                sizes="(min-width: 1024px) 800px, 94vw"
+                width={1280}
+                height={876}
                 loading="lazy"
+                decoding="async"
+                alt="Complete exterior view of New Tech Industries Unit-I facility in Maraimalai Nagar, Chennai"
                 className="block h-auto w-full object-contain"
               />
             </div>
-            <div className="flex flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-4">
-              <div>
-                <p className="font-[var(--font-mono)] text-[10px] tracking-[0.18em] text-[#E14822]">
-                  UNIT-I HEADQUARTERS • EST. 2001
-                </p>
-                <h3 className="mt-2 font-[var(--font-display)] text-2xl font-semibold tracking-tight text-white">
-                  New Tech Industries (NTI)
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
-                  {NTI_COMPANY.coreOfferings}
-                </p>
-              </div>
-
-              <dl className="space-y-2.5 border-t border-white/[0.07] pt-4 text-xs">
+            <figcaption className="space-y-3 p-6 lg:col-span-4">
+              <p className="text-sm font-bold uppercase text-[#E14822]">
+                Unit-I Headquarters • Established {NTI_COMPANY.established}
+              </p>
+              <h3 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
+                {NTI_COMPANY.name} ({NTI_COMPANY.shortName})
+              </h3>
+              <p className="text-base text-[#46515C]">{NTI_COMPANY.coreOfferings}</p>
+              <dl className="space-y-2 border-t border-[#C9CFD4] pt-3 text-sm">
                 <div className="flex justify-between gap-2">
-                  <dt className="font-[var(--font-mono)] text-[#9CA3AF]">BUILDUP AREA</dt>
-                  <dd className="font-mono font-medium text-white">15,000 Sq. Ft.</dd>
+                  <dt className="font-semibold text-[#46515C]">BUILT-UP AREA</dt>
+                  <dd className="font-semibold text-[#1C2329]">15,000 Sq. Ft.</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="font-[var(--font-mono)] text-[#9CA3AF]">POWER BACKUP</dt>
-                  <dd className="font-mono font-medium text-white">26 KVA Solar + 82.5 KVA DG</dd>
+                  <dt className="font-semibold text-[#46515C]">POWER BACKUP</dt>
+                  <dd className="font-semibold text-[#1C2329]">26 KVA Solar + 82.5 KVA DG</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="font-[var(--font-mono)] text-[#9CA3AF]">SYSTEMS</dt>
-                  <dd className="font-mono font-medium text-white">IATF 16949:2016 • ISO 9001:2015</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="font-[var(--font-mono)] text-[#9CA3AF]">GSTIN</dt>
-                  <dd className="font-mono font-medium text-[#E14822]">{NTI_COMPANY.gstin}</dd>
+                  <dt className="font-semibold text-[#46515C]">GSTIN</dt>
+                  <dd className="font-semibold text-[#E14822]">{NTI_COMPANY.gstin}</dd>
                 </div>
               </dl>
-            </div>
+            </figcaption>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
   );

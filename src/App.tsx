@@ -4,6 +4,9 @@ import { KeyFiguresStrip } from './components/KeyFiguresStrip';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { MachineryMatrix } from './components/MachineryMatrix';
 import { QualityMetrologyLab } from './components/QualityMetrologyLab';
+import { IndustriesAndGallery } from './components/IndustriesAndGallery';
+import { OrderProcessSection } from './components/OrderProcessSection';
+import { FacilitiesLocations } from './components/FacilitiesLocations';
 import { Footer } from './components/Footer';
 
 export function App() {
@@ -24,23 +27,9 @@ export function App() {
         <CapabilitiesSection />
         <MachineryMatrix />
         <QualityMetrologyLab />
-
-        {/* Phase 4 Section Placeholders */}
-        <section id="products" className="border-b border-[#C9CFD4] bg-[#EEF0F2] py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
-              Industries, Product Gallery &amp; Order Process (Phase 4)
-            </h2>
-          </div>
-        </section>
-
-        <section id="contact" className="bg-white py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
-              Contact &amp; Facilities (Phase 4)
-            </h2>
-          </div>
-        </section>
+        <IndustriesAndGallery />
+        <OrderProcessSection />
+        <FacilitiesLocations />
       </main>
 
       <Footer />
