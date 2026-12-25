@@ -1,5 +1,6 @@
 import React from 'react';
 import { NTI_MATERIALS, NTI_SURFACE_FINISHES } from '../data/ntiData';
+import { Reveal } from '../lib/reveal';
 
 interface CapabilityItem {
   id: string;
@@ -86,23 +87,23 @@ export const CapabilitiesSection: React.FC = () => {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="border-b border-[#C9CFD4] bg-white py-14 sm:py-18"
+      className="border-b border-[#C9CFD4] bg-white py-12 transition-colors duration-200 dark:border-[#2C3845] dark:bg-[#0F1419] sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#C9CFD4] pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#C9CFD4] pb-6 dark:border-[#2C3845] md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#E14822]">
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#E14822] dark:text-[#FF7852]">
               Core Capabilities
             </p>
             <h2
               id="capabilities-heading"
-              className="mt-1 font-display font-bold uppercase text-[#1C2329]"
+              className="mt-1 font-display font-bold uppercase text-[#1C2329] dark:text-[#F1F5F8]"
               style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.05 }}
             >
               Machining, SPM &amp; Component Manufacturing
             </h2>
           </div>
-          <p className="max-w-md text-base text-[#46515C]">
+          <p className="max-w-md text-base text-[#46515C] dark:text-[#B4BEC8]">
             Five integrated production disciplines spanning raw bar sizing, multi-axis CNC/VMC
             machining, and outsourced finishing.
           </p>
@@ -110,92 +111,107 @@ export const CapabilitiesSection: React.FC = () => {
 
         {/* 5 Capability Cards Grid */}
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((cap) => (
-            <article
-              key={cap.id}
-              className="flex flex-col justify-between rounded-[2px] border border-[#C9CFD4] bg-white"
-            >
-              <div>
-                <div className="border-b border-[#C9CFD4] bg-[#EEF0F2]">
-                  <img
-                    src={`${cap.imgBase}-800w.webp`}
-                    srcSet={`${cap.imgBase}-480w.webp 480w, ${cap.imgBase}-800w.webp 800w`}
-                    sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 94vw"
-                    width={cap.imgW}
-                    height={cap.imgH}
-                    loading="lazy"
-                    decoding="async"
-                    alt={cap.imgAlt}
-                    className="h-56 w-full object-contain bg-white p-2"
-                  />
+          {CAPABILITIES.map((cap, idx) => (
+            <Reveal key={cap.id} delayMs={idx * 45}>
+              <article className="group flex h-full flex-col justify-between rounded-[2px] border border-[#C9CFD4] bg-white transition-colors duration-150 hover:border-[#E14822] dark:border-[#2C3845] dark:bg-[#1A232C]">
+                <div>
+                  <div className="overflow-hidden border-b border-[#C9CFD4] bg-[#EEF0F2] dark:border-[#2C3845] dark:bg-[#161D24]">
+                    <img
+                      src={`${cap.imgBase}-800w.webp`}
+                      srcSet={`${cap.imgBase}-480w.webp 480w, ${cap.imgBase}-800w.webp 800w`}
+                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 94vw"
+                      width={cap.imgW}
+                      height={cap.imgH}
+                      loading="lazy"
+                      decoding="async"
+                      alt={cap.imgAlt}
+                      className="h-56 w-full bg-white object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-sm font-semibold uppercase text-[#E14822] dark:text-[#FF7852]">
+                      {cap.specBadge}
+                    </p>
+                    <h3 className="mt-1 font-display text-2xl font-bold uppercase text-[#1C2329] dark:text-[#F1F5F8]">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-relaxed text-[#1C2329] dark:text-[#F1F5F8]">
+                      {cap.description}
+                    </p>
+                    <p className="mt-2.5 text-sm text-[#46515C] dark:text-[#B4BEC8]">
+                      {cap.highlights}
+                    </p>
+                  </div>
                 </div>
-                <div className="p-5">
-                  <p className="text-sm font-semibold uppercase text-[#E14822]">{cap.specBadge}</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold uppercase text-[#1C2329]">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-[#1C2329]">{cap.description}</p>
-                  <p className="mt-2.5 text-sm text-[#46515C]">{cap.highlights}</p>
-                </div>
-              </div>
 
-              {cap.todoNote && (
-                <p className="border-t border-[#C9CFD4] bg-[#EEF0F2] px-5 py-2 text-sm text-[#46515C]">
-                  {cap.todoNote}
-                </p>
-              )}
-            </article>
+                {cap.todoNote && (
+                  <p className="border-t border-[#C9CFD4] bg-[#EEF0F2] px-5 py-2 text-sm text-[#46515C] dark:border-[#2C3845] dark:bg-[#161D24] dark:text-[#B4BEC8]">
+                    {cap.todoNote}
+                  </p>
+                )}
+              </article>
+            </Reveal>
           ))}
         </div>
 
         {/* 6 Metals Handled & 5 Surface Finishes Specification Ledger */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2] p-6">
-            <div className="border-b border-[#C9CFD4] pb-3">
-              <p className="text-sm font-semibold uppercase text-[#E14822]">Raw Materials</p>
-              <h3 className="mt-0.5 font-display text-2xl font-bold uppercase text-[#1C2329]">
-                6 Metals Handled
-              </h3>
+        <Reveal delayMs={80}>
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2] p-6 dark:border-[#2C3845] dark:bg-[#161D24]">
+              <div className="border-b border-[#C9CFD4] pb-3 dark:border-[#2C3845]">
+                <p className="text-sm font-semibold uppercase text-[#E14822] dark:text-[#FF7852]">
+                  Raw Materials
+                </p>
+                <h3 className="mt-0.5 font-display text-2xl font-bold uppercase text-[#1C2329] dark:text-[#F1F5F8]">
+                  6 Metals Handled
+                </h3>
+              </div>
+              <ul className="mt-4 divide-y divide-[#C9CFD4] dark:divide-[#2C3845]">
+                {NTI_MATERIALS.map((mat, i) => (
+                  <li key={mat.name} className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="text-base font-semibold text-[#1C2329] dark:text-[#F1F5F8]">
+                        0{i + 1}. {mat.name}
+                      </span>
+                      <span className="text-sm font-semibold text-[#E14822] dark:text-[#FF7852]">
+                        {mat.grades}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-sm text-[#46515C] dark:text-[#B4BEC8]">
+                      {mat.application}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-4 divide-y divide-[#C9CFD4]">
-              {NTI_MATERIALS.map((mat, i) => (
-                <li key={mat.name} className="py-3 first:pt-0 last:pb-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-base font-semibold text-[#1C2329]">
-                      0{i + 1}. {mat.name}
-                    </span>
-                    <span className="text-sm font-semibold text-[#E14822]">{mat.grades}</span>
-                  </div>
-                  <p className="mt-0.5 text-sm text-[#46515C]">{mat.application}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          <div className="rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2] p-6">
-            <div className="border-b border-[#C9CFD4] pb-3">
-              <p className="text-sm font-semibold uppercase text-[#E14822]">
-                Outsourced End-to-End
-              </p>
-              <h3 className="mt-0.5 font-display text-2xl font-bold uppercase text-[#1C2329]">
-                5 Surface Finishing Processes
-              </h3>
+            <div className="rounded-[2px] border border-[#C9CFD4] bg-[#EEF0F2] p-6 dark:border-[#2C3845] dark:bg-[#161D24]">
+              <div className="border-b border-[#C9CFD4] pb-3 dark:border-[#2C3845]">
+                <p className="text-sm font-semibold uppercase text-[#E14822] dark:text-[#FF7852]">
+                  Outsourced End-to-End
+                </p>
+                <h3 className="mt-0.5 font-display text-2xl font-bold uppercase text-[#1C2329] dark:text-[#F1F5F8]">
+                  5 Surface Finishing Processes
+                </h3>
+              </div>
+              <ul className="mt-4 divide-y divide-[#C9CFD4] dark:divide-[#2C3845]">
+                {NTI_SURFACE_FINISHES.map((fin, i) => (
+                  <li key={fin.name} className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="text-base font-semibold text-[#1C2329] dark:text-[#F1F5F8]">
+                        0{i + 1}. {fin.name}
+                      </span>
+                      <span className="text-sm font-medium text-[#1C2329] dark:text-[#F1F5F8]">
+                        {fin.spec}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-sm text-[#46515C] dark:text-[#B4BEC8]">{fin.note}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-4 divide-y divide-[#C9CFD4]">
-              {NTI_SURFACE_FINISHES.map((fin, i) => (
-                <li key={fin.name} className="py-3 first:pt-0 last:pb-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-base font-semibold text-[#1C2329]">
-                      0{i + 1}. {fin.name}
-                    </span>
-                    <span className="text-sm font-medium text-[#1C2329]">{fin.spec}</span>
-                  </div>
-                  <p className="mt-0.5 text-sm text-[#46515C]">{fin.note}</p>
-                </li>
-              ))}
-            </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

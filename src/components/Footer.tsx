@@ -1,23 +1,25 @@
 import React from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { NTI_COMPANY, NTI_FACILITIES, NTI_PARTNERS } from '../data/ntiData';
+import { Link } from '../lib/router';
+import { type RoutePath } from '../lib/routes';
 import { NtiLogoMark } from './Navbar';
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
 
-const FOOTER_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Machinery', href: '#machinery' },
-  { label: 'Quality Lab', href: '#quality' },
-  { label: 'Products', href: '#products' },
-  { label: 'Order Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+const FOOTER_LINKS: Array<{ label: string; to: RoutePath }> = [
+  { label: 'Home', to: '/' },
+  { label: 'Capabilities', to: '/capabilities' },
+  { label: 'Machinery', to: '/machinery' },
+  { label: 'Quality Lab', to: '/quality' },
+  { label: 'Products', to: '/products' },
+  { label: 'Order Process', to: '/process' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t-4 border-[#E14822] bg-[#16202A] text-white safe-bottom">
+    <footer className="border-t-4 border-[#E14822] bg-[#16202A] text-white dark:bg-[#0B0F14] safe-bottom">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#2B3744] pb-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Company Summary */}
@@ -43,20 +45,20 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Navigation */}
+          {/* Quick Page Navigation */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-lg font-bold uppercase tracking-wider text-white">
-              Factory Sections
+              Factory Pages
             </h2>
             <ul className="mt-3 space-y-1">
               {FOOTER_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
                     className="inline-flex min-h-[44px] min-w-[44px] items-center text-base text-[#D6DCE2] transition-colors duration-150 hover:text-[#E14822]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
