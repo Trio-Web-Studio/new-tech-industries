@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-[44px] items-center text-base text-[#D6DCE2] transition-colors duration-150 hover:text-[#E14822]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-base text-[#D6DCE2] transition-colors duration-150 hover:text-[#E14822]"
                   >
                     {link.label}
                   </a>

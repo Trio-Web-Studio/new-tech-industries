@@ -89,7 +89,7 @@ export const Navbar: React.FC = () => {
           <div className="hidden items-center gap-5 sm:flex">
             <a
               href={`mailto:${NTI_COMPANY.generalEmail}`}
-              className="text-sm text-[#D6DCE2] transition-colors duration-150 hover:text-white"
+              className="-my-2 inline-flex min-h-[44px] items-center px-1 text-sm text-[#D6DCE2] transition-colors duration-150 hover:text-white"
             >
               {NTI_COMPANY.generalEmail}
             </a>

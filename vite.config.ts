@@ -6,13 +6,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     chunkSizeWarningLimit: 700,
-    rolldownOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/three')) return 'three-vendor';
-          if (id.includes('node_modules/animejs')) return 'anime-vendor';
-        },
-      },
-    },
   },
 })
