@@ -2,6 +2,8 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { KeyFiguresStrip } from './components/KeyFiguresStrip';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { MachineryMatrix } from './components/MachineryMatrix';
+import { QualityMetrologyLab } from './components/QualityMetrologyLab';
 import { Footer } from './components/Footer';
 
 export function App() {
@@ -20,24 +22,10 @@ export function App() {
         <HeroSection />
         <KeyFiguresStrip />
         <CapabilitiesSection />
+        <MachineryMatrix />
+        <QualityMetrologyLab />
 
-        {/* Phase 3 & 4 Section Placeholders */}
-        <section id="machinery" className="border-b border-[#C9CFD4] bg-[#EEF0F2] py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
-              Machinery Fleet (Phase 3)
-            </h2>
-          </div>
-        </section>
-
-        <section id="quality" className="border-b border-[#C9CFD4] bg-white py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
-              Quality &amp; Inspection (Phase 3)
-            </h2>
-          </div>
-        </section>
-
+        {/* Phase 4 Section Placeholders */}
         <section id="products" className="border-b border-[#C9CFD4] bg-[#EEF0F2] py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-bold uppercase text-[#1C2329]">
