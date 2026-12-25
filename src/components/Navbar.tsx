@@ -1,13 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { animate, createScope, stagger } from 'animejs';
-import { ArrowUpRight } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
+import { NTI_COMPANY, NTI_PARTNERS } from '../data/ntiData';
 
-interface NavbarProps {
-  onNavigateContact: () => void;
-  onNavigateSection?: (href: string) => void;
-}
-
-export const NtiLogoMark: React.FC<{ className?: string }> = ({ className = 'w-10 h-7' }) => (
+export const NtiLogoMark: React.FC<{ className?: string }> = ({ className = 'h-9 w-14' }) => (
   <svg
     viewBox="0 0 120 76"
     fill="none"
@@ -17,26 +12,26 @@ export const NtiLogoMark: React.FC<{ className?: string }> = ({ className = 'w-1
   >
     <g>
       <polygon points="60,2 64,22 56,22" fill="#E14822" />
-      <polygon points="44,5 52,24 46,26" fill="#E2A03F" />
-      <polygon points="76,5 74,26 68,24" fill="#E2A03F" />
+      <polygon points="44,5 52,24 46,26" fill="#D98B2B" />
+      <polygon points="76,5 74,26 68,24" fill="#D98B2B" />
       <polygon points="28,13 42,29 37,33" fill="#E14822" />
       <polygon points="92,13 83,33 78,29" fill="#E14822" />
-      <polygon points="14,26 34,37 31,42" fill="#E2A03F" />
-      <polygon points="106,26 89,42 86,37" fill="#E2A03F" />
+      <polygon points="14,26 34,37 31,42" fill="#D98B2B" />
+      <polygon points="106,26 89,42 86,37" fill="#D98B2B" />
       <polygon points="5,42 29,47 28,53" fill="#E14822" />
       <polygon points="115,42 92,53 91,47" fill="#E14822" />
-      <polygon points="2,58 27,57 27,62" fill="#E2A03F" />
-      <polygon points="118,58 93,62 93,57" fill="#E2A03F" />
+      <polygon points="2,58 27,57 27,62" fill="#D98B2B" />
+      <polygon points="118,58 93,62 93,57" fill="#D98B2B" />
     </g>
     <path d="M24 64 C24 42, 40 26, 60 26 C80 26, 96 42, 96 64 Z" fill="#E14822" />
-    <rect x="6" y="64" width="108" height="4" rx="1" fill="#E2A03F" />
+    <rect x="6" y="64" width="108" height="4" fill="#D98B2B" />
     <rect x="6" y="68" width="108" height="2.5" fill="#E14822" />
     <text
       x="60"
       y="59"
       textAnchor="middle"
       fill="#FFFFFF"
-      fontFamily="Space Grotesk, sans-serif"
+      fontFamily="Barlow Condensed, sans-serif"
       fontWeight="700"
       fontSize="24"
       letterSpacing="1.5"
@@ -47,215 +42,202 @@ export const NtiLogoMark: React.FC<{ className?: string }> = ({ className = 'w-1
 );
 
 const NAV_LINKS = [
-  { id: 'hero-assembly', label: '3D Parts', href: '#hero-assembly' },
-  { id: 'machinery', label: 'Machinery', href: '#machinery' },
-  { id: 'quality-lab', label: 'Quality Lab', href: '#quality-lab' },
-  { id: 'industries-parts', label: 'Components', href: '#industries-parts' },
-  { id: 'facilities', label: 'Facilities', href: '#facilities' },
+  { label: 'Home', href: '#home' },
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Machinery', href: '#machinery' },
+  { label: 'Quality', href: '#quality' },
+  { label: 'Products', href: '#products' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onNavigateContact, onNavigateSection }) => {
-  const headerRef = useRef<HTMLElement>(null);
+export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('hero-assembly');
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const primaryPartner = NTI_PARTNERS[0];
 
   useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
+    if (!mobileOpen) {
+      document.body.style.overflow = '';
+      return;
+    }
 
-    const scope = createScope({
-      root: header,
-      mediaQueries: {
-        reduced: '(prefers-reduced-motion: reduce)',
-      },
-    }).add((self) => {
-      if (self?.matches?.reduced) return;
-
-      animate('.nav-island', {
-        y: [-14, 0],
-        opacity: [0, 1],
-        duration: 480,
-        ease: 'out(4)',
-      });
-
-      animate('.nav-link-item', {
-        y: [-6, 0],
-        opacity: [0, 1],
-        duration: 400,
-        delay: stagger(30, { start: 80 }),
-        ease: 'out(3)',
-      });
-    });
-
-    // Track active section smoothly via IntersectionObserver
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 },
-    );
-
-    NAV_LINKS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
-    });
+    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuBtnRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      scope.revert();
-      sectionObserver.disconnect();
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (onNavigateSection) {
-      e.preventDefault();
-      onNavigateSection(href);
-    }
-  };
+  }, [mobileOpen]);
 
   return (
     <>
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-4 pt-4 pointer-events-none">
-        <div className="nav-island pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0C0F14]/82 px-3 py-2 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+      {/* Top Dark Steel Factory Strip (#16202A) */}
+      <div className="bg-[#16202A] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 text-sm sm:px-6 lg:px-8">
+          <p className="text-sm text-[#D6DCE2]">
+            IATF 16949:2016 &amp; ISO 9001:2015 Certified • Est. {NTI_COMPANY.established} • Maraimalai
+            Nagar, Chennai
+          </p>
+          <div className="hidden items-center gap-5 sm:flex">
+            <a
+              href={`mailto:${NTI_COMPANY.generalEmail}`}
+              className="text-sm text-[#D6DCE2] transition-colors duration-150 hover:text-white"
+            >
+              {NTI_COMPANY.generalEmail}
+            </a>
+            <span className="text-[#46515C]" aria-hidden="true">
+              |
+            </span>
+            <span className="text-sm text-[#D6DCE2]">GSTIN: {NTI_COMPANY.gstin}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Slim Solid White Sticky Navigation Header */}
+      <header className="sticky top-0 z-40 border-b border-[#C9CFD4] bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <a
-            href="#hero-assembly"
-            onClick={(e) => handleNavClick(e, '#hero-assembly')}
-            className="flex items-center gap-2.5 rounded-full py-1 pl-2 pr-3 transition-opacity hover:opacity-90"
+            href="#home"
+            className="flex min-h-[44px] items-center gap-2.5 text-[#1C2329]"
             aria-label="New Tech Industries Home"
           >
-            <NtiLogoMark className="h-7 w-11 shrink-0" />
-            <div className="leading-none">
-              <span className="block font-[var(--font-display)] text-sm font-semibold tracking-tight text-white">
+            <NtiLogoMark className="h-8 w-12 shrink-0" />
+            <div className="leading-tight">
+              <span className="block font-display text-xl font-bold uppercase tracking-tight text-[#1C2329]">
                 New Tech Industries
               </span>
-              <span className="mt-0.5 block font-[var(--font-mono)] text-[10px] text-[#9CA3AF]">
-                IATF 16949:2016
+              <span className="hidden text-sm font-medium text-[#46515C] xl:block">
+                Precision CNC &amp; VMC Components
               </span>
             </div>
           </a>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeId === link.id;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`nav-link-item relative rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    isActive
-                      ? 'bg-white/[0.1] text-white'
-                      : 'text-[#D1D5DB] hover:bg-white/[0.06] hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#E14822]"
-                    />
-                  )}
-                </a>
-              );
-            })}
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[44px] items-center px-3 text-base font-medium text-[#1C2329] transition-colors duration-150 hover:text-[#E14822]"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <div className="beam-shell hidden rounded-full sm:inline-flex">
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="beam-inner group inline-flex min-h-[40px] items-center gap-3 rounded-full bg-[#E14822] py-1.5 pl-4 pr-1.5 text-xs font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#c83a17] active:scale-[0.98] cursor-pointer"
-              >
-                <span>Contact Us</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black/20 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                </span>
-              </button>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={primaryPartner.phoneHref}
+              className="hidden min-h-[44px] items-center gap-1.5 px-2.5 text-sm font-semibold text-[#1C2329] tabular-nums transition-colors duration-150 hover:text-[#E14822] md:inline-flex"
+            >
+              <Phone className="h-4 w-4 text-[#E14822]" strokeWidth={2} aria-hidden="true" />
+              <span>{primaryPartner.phone}</span>
+            </a>
+
+            <a
+              href="#contact"
+              className="hidden min-h-[44px] items-center justify-center rounded-[2px] bg-[#E14822] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-[#C83A17] sm:inline-flex"
+            >
+              Get a Quote
+            </a>
 
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/10 lg:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#C9CFD4] bg-white text-[#1C2329] transition-colors duration-150 hover:bg-[#EEF0F2] lg:hidden cursor-pointer"
             >
-              <span
-                className={`absolute h-[1.5px] w-4 bg-white transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  mobileOpen ? 'translate-y-0 rotate-45' : '-translate-y-1.5'
-                }`}
-              />
-              <span
-                className={`absolute h-[1.5px] w-4 bg-white transition-opacity duration-300 ${
-                  mobileOpen ? 'opacity-0' : 'opacity-100'
-                }`}
-              />
-              <span
-                className={`absolute h-[1.5px] w-4 bg-white transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  mobileOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1.5'
-                }`}
-              />
+              {mobileOpen ? (
+                <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#06070A]/94 px-6 pb-10 pt-28 backdrop-blur-3xl transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
-          mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        aria-hidden={!mobileOpen}
-      >
-        <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-          {NAV_LINKS.map((link, idx) => (
-            <div key={link.href} className="overflow-hidden">
-              <a
-                href={link.href}
-                onClick={(e) => {
+      {/* Mobile Navigation Drawer (scroll-locked, Escape + link-tap close, 44px+ targets) */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white lg:hidden safe-bottom"
+        >
+          <div>
+            <div className="flex h-16 items-center justify-between border-b border-[#C9CFD4] px-4 sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <NtiLogoMark className="h-8 w-12 shrink-0" />
+                <span className="font-display text-xl font-bold uppercase text-[#1C2329]">
+                  New Tech Industries
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
                   setMobileOpen(false);
-                  handleNavClick(e, link.href);
+                  menuBtnRef.current?.focus();
                 }}
-                style={{ transitionDelay: mobileOpen ? `${idx * 55}ms` : '0ms' }}
-                className={`block font-[var(--font-display)] text-3xl font-semibold tracking-tight text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-[#E14822] ${
-                  mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
+                aria-label="Close navigation menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#C9CFD4] bg-white text-[#1C2329] hover:bg-[#EEF0F2] cursor-pointer"
               >
-                {link.label}
-              </a>
+                <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </button>
             </div>
-          ))}
-        </nav>
 
-        <div className="space-y-4 border-t border-white/10 pt-6">
-          <p className="font-[var(--font-mono)] text-xs text-[#9CA3AF]">
-            IATF 16949:2016 • ISO 9001:2015 • EST. 2001
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onNavigateContact();
-            }}
-            className="group inline-flex min-h-[48px] w-full items-center justify-between rounded-full bg-[#E14822] py-2 pl-6 pr-2 text-sm font-semibold text-white"
-          >
-            <span>Contact Us</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/20">
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-            </span>
-          </button>
+            <nav className="divide-y divide-[#C9CFD4] px-4 py-2 sm:px-6" aria-label="Mobile Links">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[48px] items-center justify-between font-display text-2xl font-bold uppercase tracking-wide text-[#1C2329] transition-colors duration-150 hover:text-[#E14822]"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-base font-normal text-[#46515C]" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="space-y-3 border-t border-[#C9CFD4] bg-[#EEF0F2] p-4 sm:p-6">
+            <a
+              href={primaryPartner.phoneHref}
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#C9CFD4] bg-white px-4 py-2.5 text-base font-semibold text-[#1C2329] tabular-nums"
+            >
+              <Phone className="h-4 w-4 text-[#E14822]" strokeWidth={2} aria-hidden="true" />
+              <span>Call {primaryPartner.phone}</span>
+            </a>
+
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-[#E14822] px-4 py-2.5 text-base font-semibold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-[#C83A17]"
+            >
+              Get a Quote
+            </a>
+
+            <p className="text-center text-sm text-[#46515C]">
+              IATF 16949:2016 • ISO 9001:2015 • Est. {NTI_COMPANY.established}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 };
