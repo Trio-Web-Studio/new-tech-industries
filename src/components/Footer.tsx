@@ -13,13 +13,12 @@ const FOOTER_LINKS: Array<{ label: string; to: RoutePath }> = [
   { label: 'Machinery', to: '/machinery' },
   { label: 'Quality Lab', to: '/quality' },
   { label: 'Products', to: '/products' },
-  { label: 'Order Process', to: '/process' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t-4 border-[#E14822] bg-[#16202A] text-white dark:bg-[#0B0F14] safe-bottom">
+    <footer className="border-t-4 border-[#E14822] bg-[#16202A] text-white safe-bottom">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#2B3744] pb-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Company Summary */}
@@ -45,10 +44,10 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Page Navigation */}
+          {/* Quick Navigation */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-lg font-bold uppercase tracking-wider text-white">
-              Factory Pages
+              Site Pages
             </h2>
             <ul className="mt-3 space-y-1">
               {FOOTER_LINKS.map((link) => (
@@ -67,7 +66,7 @@ export const Footer: React.FC = () => {
           {/* Direct Contact & Facilities Summary */}
           <div className="lg:col-span-4">
             <h2 className="font-display text-lg font-bold uppercase tracking-wider text-white">
-              Direct Contact &amp; Plants
+              Managing Partners &amp; Unit-I
             </h2>
             <div className="mt-3 space-y-2.5 text-base text-[#D6DCE2]">
               {NTI_PARTNERS.map((p) => (
@@ -104,7 +103,7 @@ export const Footer: React.FC = () => {
 
         <div className="flex flex-col justify-between gap-3 pt-6 text-sm text-[#D6DCE2] sm:flex-row sm:items-center">
           <p>© {COPYRIGHT_YEAR} New Tech Industries (NTI). All rights reserved.</p>
-          <p>Maraimalai Nagar (Units I &amp; II) &amp; Thirumullaivoyal, Chennai — Tamil Nadu, India.</p>
+          <p>Maraimalai Nagar (Unit-I &amp; Unit-II) &amp; Thirumullaivoyal, Chennai.</p>
         </div>
       </div>
     </footer>

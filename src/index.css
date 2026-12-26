@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
   --font-display: "Barlow Condensed", sans-serif;
   --font-sans: "Barlow", sans-serif;
 }
 
 :root {
+  color-scheme: light;
   --bg-page: #ffffff;
   --bg-alt: #eef0f2;
-  --bg-card: #ffffff;
   --bg-steel: #16202a;
   --ink-primary: #1c2329;
   --ink-secondary: #46515c;
@@ -19,23 +17,11 @@
   --accent-orange-hover: #c83a17;
 }
 
-[data-theme="dark"] {
-  --bg-page: #0f1419;
-  --bg-alt: #161d24;
-  --bg-card: #1a232c;
-  --bg-steel: #0b0f14;
-  --ink-primary: #f1f5f8;
-  --ink-secondary: #b4bec8;
-  --border-hairline: #2c3845;
-  --accent-orange: #e14822;
-  --accent-orange-hover: #f05832;
-}
-
 html {
+  color-scheme: light;
   background-color: var(--bg-page);
   color: var(--ink-primary);
   font-size: 16px;
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
@@ -47,7 +33,6 @@ body {
   color: var(--ink-primary);
   overflow-x: clip;
   margin: 0;
-  transition: background-color 200ms ease, color 200ms ease;
 }
 
 h1,
@@ -71,57 +56,6 @@ footer[id] {
 :focus-visible {
   outline: 2px solid var(--accent-orange);
   outline-offset: 2px;
-}
-
-/* Industrial Reveal & Mechanical Animations (GPU-composited only) */
-.reveal-block {
-  transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
-}
-
-.reveal-block[data-reveal="hidden"] {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-}
-
-.reveal-block[data-reveal="visible"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@keyframes datumScan {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(320%);
-  }
-}
-
-.datum-scan-bar {
-  animation: datumScan 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal-block,
-  .reveal-block[data-reveal="hidden"],
-  .reveal-block[data-reveal="visible"] {
-    transition: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .datum-scan-bar {
-    animation: none;
-    transform: translateX(0);
-    width: 100%;
-  }
 }
 
 .safe-x {

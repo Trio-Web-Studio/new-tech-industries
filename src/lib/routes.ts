@@ -6,7 +6,6 @@ export type RoutePath =
   | '/machinery'
   | '/quality'
   | '/products'
-  | '/process'
   | '/contact';
 
 export interface RouteMeta {
@@ -20,51 +19,44 @@ export const ROUTES_META: Record<RoutePath, RouteMeta> = {
   '/': {
     path: '/',
     label: 'Home',
-    title: 'New Tech Industries (NTI) | IATF 16949:2016 Precision CNC & VMC Machining',
+    title: 'New Tech Industries (NTI) | IATF 16949:2016 Certified CNC & VMC Manufacturing',
     description:
-      'New Tech Industries (NTI), established in 2001 in Maraimalai Nagar, Chennai, manufactures precision CNC & VMC machined components, automotive/EV parts, SPM, and jigs & fixtures.',
+      'New Tech Industries (NTI), established in 2001 in Maraimalai Nagar, Chennai, is a manufacturer of CNC/VMC precision machined parts, automotive components, SPM, jigs & fixtures.',
   },
   '/capabilities': {
     path: '/capabilities',
     label: 'Capabilities',
-    title: 'Engineering Capabilities & Materials | New Tech Industries (NTI)',
+    title: 'Capabilities, Materials & Surface Finishing | New Tech Industries (NTI)',
     description:
-      'CNC turning, 4th-axis VMC machining, EV & automotive components, Special Purpose Machines (SPM), jigs & fixtures, 6 metals handled, and 5 outsourced surface finishes.',
+      'CNC/VMC precision machined parts, automotive components, SPM, jigs & fixtures, 6 materials handled, and 5 outsourced surface finishing processes.',
   },
   '/machinery': {
     path: '/machinery',
     label: 'Machinery',
-    title: 'Production Machinery & 2026 Expansion Fleet | New Tech Industries (NTI)',
+    title: 'Machinery List & Business Expansion Plan | New Tech Industries (NTI)',
     description:
-      'Complete production fleet: 10 CNC Turning Centers, 10 VMCs including 4th-axis & twin-spindle, conventional support machines, and 8 planned 2026 expansion units.',
+      '10 CNC Turning Centers, 10 Vertical Machining Centres, conventional support machines, and 8 planned expansion machines.',
   },
   '/quality': {
     path: '/quality',
     label: 'Quality',
-    title: 'Quality Control & Metrology Lab | New Tech Industries (NTI)',
+    title: 'Quality Management System & Instruments List | New Tech Industries (NTI)',
     description:
-      'IATF 16949:2016 & ISO 9001:2015 metrology lab featuring 5-axis Probe CMM (CMM-01), 3D-CNC Vision Machine (VMM-01), and 24 calibrated inspection instruments.',
+      'IATF 16949:2016 & ISO 9001:2015 Quality Policy, CMM (CMM-01), VMM-CNC (VMM-01), quality control facilities, and 22 calibrated inspection instruments.',
   },
   '/products': {
     path: '/products',
     label: 'Products',
-    title: 'Industries, OEM Customers & Product Gallery | New Tech Industries (NTI)',
+    title: 'Major Customers & Machining Samples | New Tech Industries (NTI)',
     description:
-      'Precision CNC & VMC machined component showcase, materials filter, OEM sector mapping across Automotive, EV, Petrochemical & Telecom customers.',
-  },
-  '/process': {
-    path: '/process',
-    label: 'Order Process',
-    title: 'Order Process & Manufacturing Workflow | New Tech Industries (NTI)',
-    description:
-      'Five-stage RFQ-to-dispatch manufacturing workflow from drawing enquiry and technical feasibility to IATF-controlled machining and inspection.',
+      'Major customers, products supplied, end users, and machining sample photographs from New Tech Industries.',
   },
   '/contact': {
     path: '/contact',
     label: 'Contact',
-    title: 'Contact, Managing Partners & Plant Locations | New Tech Industries (NTI)',
+    title: 'Site Locations & Managing Partners | New Tech Industries (NTI)',
     description:
-      'Direct phone numbers and emails for Managing Partners, Quote Desk, GSTIN 33AAFFN3148K1Z9, Unit-I, Unit-II Maraimalai Nagar & Chennai Fabrication addresses.',
+      'Managing Partners J. Balachandar and D. Jayakrishnan, general email Info@newtechmmnagar.com, GSTIN 33AAFFN3148K1Z9, and plant addresses.',
   },
 };
 

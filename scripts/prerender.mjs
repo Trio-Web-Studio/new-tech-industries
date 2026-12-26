@@ -16,13 +16,12 @@ if (!template.includes(placeholder)) {
 }
 
 const ROUTES = [
-  { route: '/', title: 'New Tech Industries (NTI) | IATF 16949:2016 Precision CNC & VMC Machining' },
-  { route: '/capabilities', title: 'Engineering Capabilities & Materials | New Tech Industries (NTI)' },
-  { route: '/machinery', title: 'Production Machinery & 2026 Expansion Fleet | New Tech Industries (NTI)' },
-  { route: '/quality', title: 'Quality Control & Metrology Lab | New Tech Industries (NTI)' },
-  { route: '/products', title: 'Industries, OEM Customers & Product Gallery | New Tech Industries (NTI)' },
-  { route: '/process', title: 'Order Process & Manufacturing Workflow | New Tech Industries (NTI)' },
-  { route: '/contact', title: 'Contact, Managing Partners & Plant Locations | New Tech Industries (NTI)' },
+  { route: '/', title: 'New Tech Industries (NTI) | IATF 16949:2016 Certified CNC & VMC Manufacturing' },
+  { route: '/capabilities', title: 'Capabilities, Materials & Surface Finishing | New Tech Industries (NTI)' },
+  { route: '/machinery', title: 'Machinery List & Business Expansion Plan | New Tech Industries (NTI)' },
+  { route: '/quality', title: 'Quality Management System & Instruments List | New Tech Industries (NTI)' },
+  { route: '/products', title: 'Major Customers & Machining Samples | New Tech Industries (NTI)' },
+  { route: '/contact', title: 'Site Locations & Managing Partners | New Tech Industries (NTI)' },
 ];
 
 const { render } = await import(pathToFileURL(ssrEntryPath).href);
@@ -33,7 +32,7 @@ for (const item of ROUTES) {
     throw new Error(`Pre-render produced empty HTML for route "${item.route}".`);
   }
 
-  let pageHtml = template
+  const pageHtml = template
     .replace(placeholder, `<div id="root">${renderedHtml}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${item.title}</title>`);
 
