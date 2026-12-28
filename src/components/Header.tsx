@@ -1,8 +1,21 @@
 import React, { useState } from 'react';
 
-export type NavSection = 'HOME' | 'ABOUT' | 'PRODUCTS' | 'QUALITY' | 'CONTACT';
+export type NavSection =
+  | 'HOME'
+  | 'ABOUT'
+  | 'PRODUCTS'
+  | 'OUR CUSTOMERS'
+  | 'QUALITY'
+  | 'CONTACT';
 
-const NAV_ITEMS: NavSection[] = ['HOME', 'ABOUT', 'PRODUCTS', 'QUALITY', 'CONTACT'];
+const NAV_ITEMS: NavSection[] = [
+  'HOME',
+  'ABOUT',
+  'PRODUCTS',
+  'OUR CUSTOMERS',
+  'QUALITY',
+  'CONTACT',
+];
 
 interface HeaderProps {
   activeSection: NavSection;
